@@ -1,0 +1,25 @@
+name: now
+on:
+  schedule: # UTC; each change is tried twice because GitHub sometimes skips or delays a run
+    - cron: "7,37 21 * * *" # 05:07 Beijing, dawn
+    - cron: "7,37 2 * * *" # 10:07, noon
+    - cron: "37 8 * * *" # 16:37, dusk
+    - cron: "7 9 * * *"
+    - cron: "7,37 11 * * *" # 19:07, night
+  workflow_dispatch:
+  push:
+    paths: [now.py, night.py, "assets/*.webp", .github/workflows/now.yml]
+permissions:
+  contents: write
+concurrency: now
+jobs:
+  hang:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 now.py "${{ github.repository_owner }}"
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets
+          git diff --cached --quiet || { git commit -m "Change the picture"; git push; }
