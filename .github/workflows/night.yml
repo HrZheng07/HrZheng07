@@ -4,7 +4,7 @@ on:
     - cron: "17 18 * * *"
   workflow_dispatch:
   push:
-    paths: [night.py, .github/workflows/night.yml]
+    paths: [night.py, assets/night.webp, .github/workflows/night.yml]
 permissions:
   contents: write
 jobs:
@@ -12,9 +12,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: python3 night.py "${{ github.repository_owner }}" assets/night.svg
+      - run: python3 night.py "${{ github.repository_owner }}" assets/night.webp assets/night.svg
       - run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add assets/night.svg
-          git diff --cached --quiet || { git commit -m "Redraw the night sky"; git push; }
+          git diff --cached --quiet || { git commit -m "Light the lanterns"; git push; }
